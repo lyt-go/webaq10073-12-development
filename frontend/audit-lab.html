@@ -7,9 +7,10 @@
   </head>
   <body>
     <main>
-      <nav aria-label="页面导航"><a href="./">返回打包审计台</a> · <a href="#review">预算复核</a> · <a href="#reports">审计签发</a></nav>
+      <nav aria-label="页面导航"><a href="./">返回打包审计台</a> · <a href="#capture">浏览器取证</a> · <a href="#review">预算复核</a> · <a href="#reports">审计签发</a> · <a href="#handover">交接</a></nav>
       <h1>产物取证与预算复核</h1>
-      <section aria-labelledby="record-heading">
+
+      <section id="capture" aria-labelledby="record-heading">
         <h2 id="record-heading">浏览器取证</h2>
         <form id="capture-form">
           <label>登记编号 <input id="registration" name="registration" value="SCAN-1001" required maxlength="48"></label>
@@ -32,15 +33,51 @@
           <tbody id="resources"></tbody>
         </table>
       </section>
+
+      <section id="handover" aria-labelledby="handover-heading">
+        <h2 id="handover-heading">预算领取与交接</h2>
+        <p>同一浏览器会话内同一登记编号只保留一笔领取；页面不同或采集分类不同，都不能互换补丁来源。</p>
+        <form id="case-open-form">
+          <label>登记编号 <input name="registration" value="SCAN-1001" required maxlength="48"></label>
+          <label>经办人 <input name="holder" maxlength="40" placeholder="可选"></label>
+          <button>领取本页预算</button>
+        </form>
+        <p id="case-status" role="status"></p>
+        <table>
+          <caption>领取记录</caption>
+          <thead><tr><th scope="col">登记编号</th><th scope="col">状态</th><th scope="col">经办人</th><th scope="col">采集</th><th scope="col">复核</th><th scope="col">签发</th><th scope="col">页面</th></tr></thead>
+          <tbody id="case-rows"></tbody>
+        </table>
+        <div id="case-actions"></div>
+        <div id="case-detail" aria-live="polite"></div>
+      </section>
+
       <section id="review" aria-labelledby="review-heading">
         <h2 id="review-heading">预算复核</h2>
         <form id="review-form">
+          <label>预算领取 <select id="case-select"></select></label>
+          <label>采集 <select id="bind-select"></select></label>
+          <label>预算资格
+            <select id="kind-select">
+              <option value="first-visit">兼容首访</option>
+              <option value="revisit">兼容回访</option>
+              <option value="general">通用预算</option>
+            </select>
+          </label>
           <label>传输上限（B） <input type="number" id="limit" min="0" step="1" value="12000" required></label>
           <button>复核所选采集</button>
         </form>
         <p id="review-status" role="status"></p>
         <ul id="reviews"></ul>
+        <form id="settle-form">
+          <label>待返回的首访复核 <select id="pending-select"></select></label>
+          <label>补丁实际传输（B） <input type="number" id="settle-bytes" min="1" step="1"></label>
+          <button type="submit">补记补丁返回</button>
+          <button id="detect-return" type="button">检查本页补丁返回</button>
+        </form>
+        <p id="settle-status" role="status"></p>
       </section>
+
       <section id="reports" aria-labelledby="reports-heading">
         <h2 id="reports-heading">审计签发</h2>
         <form id="publish-form">

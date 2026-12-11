@@ -13,3 +13,7 @@ caption { text-align: left; font-weight: 600; }
 th, td { border-bottom: 1px solid #e4ebf4; padding: 0.4rem; overflow-wrap: anywhere; }
 td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
 [role="status"] { min-height: 1.5em; }
+#case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+#case-actions p { flex-basis: 100%; margin: 0; }
+#case-detail ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+#case-detail p { margin: 0.4rem 0 0; color: #567; }
